@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="hr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CERAMIX — Digitalni Showroom | Marić Projekti</title>
+    <!-- Google Fonts: Cormorant Garamond za luksuzne naslove i Inter za čisto sučelje -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        linen: '#F8F6F2',
+                        charcoal: '#1A1A1A',
+                        bronze: '#9A7B56',
+                        'bronze-dark': '#7F6342',
+                        borderwarm: '#E5E0D8',
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Inter"', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Suptilni prilagođeni stilovi za premium dojam i teksture */
+        body {
+            background-color: #F8F6F2;
+            color: #1A1A1A;
+            -webkit-font-smoothing: antialiased;
+        }
+        /* Teksturni prikazi materijala (pouzdani CSS vizuali za kartice proizvoda) */
+        .tex-calacatta {
+            background:
+                linear-gradient(125deg, rgba(255,255,255,0.95) 0%, rgba(242,238,232,0.9) 35%, rgba(215,204,188,0.45) 48%, rgba(252,250,247,0.98) 54%, rgba(196,174,142,0.32) 72%, rgba(250,249,246,0.95) 100%),
+                radial-gradient(circle at 25% 30%, rgba(154,123,86,0.18), transparent 55%),
+                linear-gradient(210deg, #faf9f6 0%, #ebe6de 100%);
+        }
+        .tex-beton {
+            background:
+                radial-gradient(circle at 20% 80%, rgba(110,110,108,0.35), transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(175,175,172,0.3), transparent 55%),
+                linear-gradient(135deg, #9d9d9a 0%, #838380 45%, #a8a8a5 100%);
+        }
+        .tex-terracotta {
+            background:
+                radial-gradient(circle at 30% 40%, rgba(212,138,106,0.35), transparent 55%),
+                repeating-linear-gradient(0deg, rgba(255,255,255,0.08) 0px, rgba(255,255,255,0.08) 1px, transparent 1px, transparent 28px),
+                repeating-linear-gradient(90deg, rgba(255,255,255,0.08) 0px, rgba(255,255,255,0.08) 1px, transparent 1px, transparent 28px),
+                linear-gradient(145deg, #c2714f 0%, #a65838 55%, #b86746 100%);
+        }
+        .tex-oak {
+            background:
+                repeating-linear-gradient(90deg, rgba(95,68,42,0.08) 0px, rgba(95,68,42,0.08) 2px, transparent 2px, transparent 12px),
+                linear-gradient(180deg, rgba(255,245,230,0.2) 0%, rgba(120,88,58,0.2) 100%),
+                linear-gradient(90deg, #c4a482 0%, #b5926e 40%, #cba987 70%, #b08c68 100%);
+        }
+        .tex-pietra {
+            background:
+                radial-gradient(circle at 60% 30%, rgba(220,220,215,0.25), transparent 45%),
+                linear-gradient(115deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.02) 48%, rgba(255,255,255,0.15) 52%, transparent 100%),
+                linear-gradient(160deg, #5d6261 0%, #444948 50%, #525756 100%);
+        }
+        .tex-kolpa {
+            background:
+                linear-gradient(135deg, rgba(255,255,255,0.75) 0%, rgba(224,232,235,0.6) 45%, rgba(245,248,249,0.9) 100%),
+                linear-gradient(180deg, #d7dfe2 0%, #eceff0 100%);
+        }
+        .tex-grohe {
+            background:
+                radial-gradient(circle at 30% 25%, rgba(255,255,255,0.85), rgba(225,212,192,0.3) 55%),
+                linear-gradient(145deg, #2a2826 0%, #443e38 50%, #1e1c1a 100%);
+        }
+        .tex-unitas {
+            background:
+                radial-gradient(circle at 70% 25%, rgba(255,255,255,0.6), transparent 55%),
+                linear-gradient(140deg, #dcd9d3 0%, #bfb9af 55%, #e6e2dc 100%);
+        }
+        /* Skrivanje scrollbar-a na horizontalnim filterima na mobitelu */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="font-sans text-charcoal selection:bg-bronze/20 selection:text-charcoal">
+
+    <!-- 1. ZAGLAVLJE (NAVBAR) -->
+    <header class="sticky top-0 z-40 bg-linen/90 backdrop-blur-md border-b border-borderwarm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logotip -->
+                <a href="#" class="flex flex-col leading-none group">
+                    <span class="font-serif text-2xl sm:text-3xl font-semibold tracking-[0.14em] text-charcoal group-hover:text-bronze transition-colors">
+                        CERAMIX
+                    </span>
+                    <span class="text-[10px] uppercase tracking-[0.22em] text-charcoal/60 mt-1">
+                        by Marić Projekti
+                    </span>
+                </a>
+
+                <!-- Navigacija (desktop) -->
+                <nav class="hidden md:flex items-center gap-8 text-sm tracking-wide">
+                    <a href="#kolekcije" class="text-charcoal/80 hover:text-bronze transition-colors">Kolekcije</a>
+                    <a href="#brendovi" class="text-charcoal/80 hover:text-bronze transition-colors">Brendovi</a>
+                    <a href="#arhitekti" class="text-charcoal/80 hover:text-bronze transition-colors">Za arhitekte</a>
+                    <a href="#termin" class="text-charcoal/80 hover:text-bronze transition-colors">Termin</a>
+                </nav>
+
+                <!-- Gumb za Upit / Košarica -->
+                <div class="flex items-center gap-3">
+                    <button id="openDrawerBtn" type="button"
+                        class="relative inline-flex items-center gap-2.5 px-4 sm:px-5 py-2.5 bg-white border border-borderwarm rounded-full text-xs sm:text-sm font-medium tracking-wide text-charcoal hover:border-bronze hover:text-bronze transition-all shadow-sm">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+                        </svg>
+                        <span class="hidden sm:inline">Upit / Košarica</span>
+                        <span id="cartCountBadge"
+                            class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-bronze text-white text-[11px] font-semibold">
+                            0
+                        </span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. HERO SEKCIJA -->
+    <section class="relative overflow-hidden border-b border-borderwarm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-28">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+                <!-- Tekstualni dio -->
+                <div class="lg:col-span-6 space-y-8">
+                    <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white border border-borderwarm text-[11px] uppercase tracking-[0.2em] text-bronze">
+                        <span class="w-1.5 h-1.5 rounded-full bg-bronze"></span>
+                        Digitalni Showroom & Hibridni Webshop
+                    </div>
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-medium leading-[1.08] tracking-tight text-charcoal">
+                        Bezvremenska keramika za zahtjevne prostore
+                    </h1>
+                    <p class="text-base sm:text-lg text-charcoal/70 font-light leading-relaxed max-w-xl">
+                        Otkrijte pažljivo odabrane kolekcije vodećih talijanskih i europskih proizvođača keramike, sanitarija i slavina. Izračunajte točnu kvadraturu, zatražite ponudu ili naručite galanteriju online.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 pt-2">
+                        <a href="#kolekcije"
+                            class="inline-flex items-center justify-center px-8 py-4 rounded-full bg-charcoal text-white text-xs sm:text-sm font-medium uppercase tracking-[0.14em] hover:bg-bronze transition-colors">
+                            Istraži kolekcije
+                        </a>
+                        <a href="#termin"
+                            class="inline-flex items-center justify-center px-8 py-4 rounded-full bg-white border border-borderwarm text-charcoal text-xs sm:text-sm font-medium uppercase tracking-[0.14em] hover:border-bronze hover:text-bronze transition-colors">
+                            Zakaži termin
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Luksuzni arhitektonski vizual -->
+                <div class="lg:col-span-6">
+                    <div class="relative rounded-2xl overflow-hidden bg-white p-3 sm:p-4 border border-borderwarm shadow-xl shadow-charcoal/5">
+                        <div class="aspect-[4/3] rounded-xl tex-calacatta relative overflow-hidden flex items-end p-6 sm:p-8">
+                            <!-- Suptilna arhitektonska kompozicija -->
+                            <div class="absolute inset-0 bg-gradient-to-t from-charcoal/65 via-charcoal/15 to-transparent"></div>
+                            <div class="absolute top-6 right-6 w-28 h-36 rounded-lg tex-oak border border-white/50 shadow-lg hidden sm:block"></div>
+                            <div class="absolute top-14 right-24 w-24 h-28 rounded-lg tex-pietra border border-white/40 shadow-lg hidden sm:block"></div>
+                            <div class="relative z-10 text-white">
+                                <p class="text-[11px] uppercase tracking-[0.22em] text-white/80">Izdvojena kolekcija 2026</p>
+                                <p class="font-serif text-2xl sm:text-3xl mt-1">Italgraniti Calacatta Gold</p>
+                                <p class="text-xs sm:text-sm text-white/85 mt-1">Format ploče 120×278 cm · Debljina 6 mm</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. TRAKA S BRENDOVIMA -->
+    <section id="brendovi" class="bg-white border-b border-borderwarm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+            <p class="text-center text-[10px] uppercase tracking-[0.28em] text-charcoal/45 mb-6">
+                Ovlašteni partner vodećih svjetskih proizvođača
+            </p>
+            <div class="flex flex-wrap items-center justify-center gap-x-8 sm:gap-x-12 gap-y-4">
+                <span class="font-serif text-lg sm:text-xl tracking-[0.16em] text-charcoal/70 hover:text-bronze transition-colors cursor-default">ITALGRANITI</span>
+                <span class="font-serif text-lg sm:text-xl tracking-[0.16em] text-charcoal/70 hover:text-bronze transition-colors cursor-default">IMOLA</span>
+                <span class="font-serif text-lg sm:text-xl tracking-[0.16em] text-charcoal/70 hover:text-bronze transition-colors cursor-default">VIVES</span>
+                <span class="font-serif text-lg sm:text-xl tracking-[0.16em] text-charcoal/70 hover:text-bronze transition-colors cursor-default">RAGNO</span>
+                <span class="font-serif text-lg sm:text-xl tracking-[0.16em] text-charcoal/70 hover:text-bronze transition-colors cursor-default">KEOPE</span>
+                <span class="font-serif text-lg sm:text-xl tracking-[0.16em] text-charcoal/70 hover:text-bronze transition-colors cursor-default">ROCA</span>
+                <span class="font-serif text-lg sm:text-xl tracking-[0.16em] text-charcoal/70 hover:text-bronze transition-colors cursor-default">KOLPA SAN</span>
+                <span class="font-serif text-lg sm:text-xl tracking-[0.16em] text-charcoal/70 hover:text-bronze transition-colors cursor-default">GROHE</span>
+                <span class="font-serif text-lg sm:text-xl tracking-[0.16em] text-charcoal/70 hover:text-bronze transition-colors cursor-default">UNITAS</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. INTERAKTIVNI KATALOG (DIGITALNI SHOWROOM) -->
+    <section id="kolekcije" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+            <div>
+                <p class="text-[11px] uppercase tracking-[0.22em] text-bronze mb-2">Digitalni Showroom</p>
+                <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium text-charcoal">Odabrane kolekcije</h2>
+            </div>
+            <!-- Filter po brendu (dropdown) -->
+            <div class="flex items-center gap-3">
+                <label for="brandFilter" class="text-xs uppercase tracking-[0.15em] text-charcoal/60 whitespace-nowrap">Brend:</label>
+                <select id="brandFilter"
+                    class="bg-white border border-borderwarm rounded-full px-4 py-2.5 text-sm text-charcoal focus:outline-none focus:border-bronze transition-colors cursor-pointer">
+                    <option value="Svi">Svi brendovi</option>
+                    <option value="Italgraniti">Italgraniti</option>
+                    <option value="Imola">Imola</option>
+                    <option value="Vives">Vives</option>
+                    <option value="Ragno">Ragno</option>
+                    <option value="Keope">Keope</option>
+                    <option value="Kolpa San">Kolpa San</option>
+                    <option value="Grohe">Grohe</option>
+                    <option value="Unitas">Unitas</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Filteri po kategoriji -->
+        <div class="flex items-center gap-2 sm:gap-3 overflow-x-auto no-scrollbar pb-4 mb-8 border-b border-borderwarm">
+            <button data-cat="Sve" class="cat-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition-all bg-charcoal text-white">Sve</button>
+            <button data-cat="Keramika" class="cat-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition-all bg-white border border-borderwarm text-charcoal/75 hover:border-bronze">Keramika</button>
+            <button data-cat="Sanitarije" class="cat-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition-all bg-white border border-borderwarm text-charcoal/75 hover:border-bronze">Sanitarije</button>
+            <button data-cat="Slavine" class="cat-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition-all bg-white border border-borderwarm text-charcoal/75 hover:border-bronze">Slavine</button>
+            <button data-cat="Kupaonski namještaj" class="cat-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition-all bg-white border border-borderwarm text-charcoal/75 hover:border-bronze">Kupaonski namještaj</button>
+            <button data-cat="Outlet" class="cat-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition-all bg-white border border-borderwarm text-charcoal/75 hover:border-bronze">Outlet</button>
+        </div>
+
+        <!-- Mreža artikala -->
+        <div id="catalogGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-7">
+            <!-- Popunjava se putem JavaScripta -->
+        </div>
+
+        <!-- Poruka ako nema rezultata -->
+        <div id="emptyState" class="hidden text-center py-16 bg-white rounded-2xl border border-borderwarm">
+            <p class="font-serif text-2xl text-charcoal mb-2">Nema pronađenih artikala</p>
+            <p class="text-sm text-charcoal/60 mb-5">Pokušajte promijeniti kategoriju ili odabrani brend.</p>
+            <button id="resetFiltersBtn" class="px-6 py-2.5 rounded-full border border-bronze text-bronze text-xs uppercase tracking-[0.15em] hover:bg-bronze hover:text-white transition-colors">
+                Prikaži sve artikle
+            </button>
+        </div>
+    </section>
+
+    <!-- 7. SEKCIJA "KUTAK ZA ARHITEKTE" -->
+    <section id="arhitekti" class="bg-charcoal text-white py-16 sm:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+                <div class="max-w-2xl">
+                    <p class="text-[11px] uppercase tracking-[0.22em] text-bronze mb-3">Profesionalna podrška</p>
+                    <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium leading-tight">
+                        Kutak za arhitekte i investitore
+                    </h2>
+                    <p class="text-sm sm:text-base text-white/70 font-light mt-4">
+                        Preuzmite najnovije službene PDF kataloge, tehničke listove i BIM/CAD podloge naših ključnih partnera.
+                    </p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Kartica 1 -->
+                <div class="rounded-2xl border border-white/15 bg-white/5 p-6 sm:p-7 hover:border-bronze/70 transition-colors flex flex-col justify-between">
+                    <div>
+                        <span class="text-[10px] uppercase tracking-[0.2em] text-bronze">PDF Katalog · 48 MB</span>
+                        <h3 class="font-serif text-2xl mt-2">Italgraniti 2026</h3>
+                        <p class="text-sm text-white/65 font-light mt-2 leading-relaxed">
+                            Veliki formati ploča 120×278 cm, efekti mramora i kamena za luksuzne rezidencijalne i hotelske projekte.
+                        </p>
+                    </div>
+                    <button type="button" onclick="downloadCatalog('Italgraniti 2026 — Službeni katalog.pdf')"
+                        class="mt-6 inline-flex items-center gap-2 text-xs uppercase tracking-[0.16em] text-bronze hover:text-white transition-colors">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V4"/>
+                        </svg>
+                        Preuzmi PDF
+                    </button>
+                </div>
+
+                <!-- Kartica 2 -->
+                <div class="rounded-2xl border border-white/15 bg-white/5 p-6 sm:p-7 hover:border-bronze/70 transition-colors flex flex-col justify-between">
+                    <div>
+                        <span class="text-[10px] uppercase tracking-[0.2em] text-bronze">Tehnički listovi · 24 MB</span>
+                        <h3 class="font-serif text-2xl mt-2">Kolpa San Program</h3>
+                        <p class="text-sm text-white/65 font-light mt-2 leading-relaxed">
+                            Kompletna dokumentacija tuš kabina, kada, kupaonskog namještaja i montažnih mjera.
+                        </p>
+                    </div>
+                    <button type="button" onclick="downloadCatalog('Kolpa San — Tehnički listovi 2026.pdf')"
+                        class="mt-6 inline-flex items-center gap-2 text-xs uppercase tracking-[0.16em] text-bronze hover:text-white transition-colors">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V4"/>
+                        </svg>
+                        Preuzmi PDF
+                    </button>
+                </div>
+
+                <!-- Kartica 3 -->
+                <div class="rounded-2xl border border-white/15 bg-white/5 p-6 sm:p-7 hover:border-bronze/70 transition-colors flex flex-col justify-between">
+                    <div>
+                        <span class="text-[10px] uppercase tracking-[0.2em] text-bronze">Specifikacije · 19 MB</span>
+                        <h3 class="font-serif text-2xl mt-2">Grohe Essence & Tuš sustavi</h3>
+                        <p class="text-sm text-white/65 font-light mt-2 leading-relaxed">
+                            Pregled PVD završnih obrada, ugradbenih tijela i tehničkih crteža za moderne kupaonice.
+                        </p>
+                    </div>
+                    <button type="button" onclick="downloadCatalog('Grohe — Essence tehnički katalog.pdf')"
+                        class="mt-6 inline-flex items-center gap-2 text-xs uppercase tracking-[0.16em] text-bronze hover:text-white transition-colors">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V4"/>
+                        </svg>
+                        Preuzmi PDF
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. SEKCIJA "ZAKAŽI 3D VIZUALIZACIJU ILI OBILAZAK SALONA" -->
+    <section id="termin" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+        <div class="bg-white rounded-3xl border border-borderwarm p-8 sm:p-12 lg:p-16 shadow-sm">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+                <div class="lg:col-span-5">
+                    <p class="text-[11px] uppercase tracking-[0.22em] text-bronze mb-3">Individualno savjetovanje</p>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-medium text-charcoal leading-tight">
+                        Zakaži 3D vizualizaciju ili obilazak salona
+                    </h2>
+                    <p class="text-sm sm:text-base text-charcoal/70 font-light mt-4 leading-relaxed">
+                        Naš stručni tim pripremit će prijedlog slaganja pločica, kombinaciju fuga i sanitarija te točan proračun materijala prema nacrtu vašeg prostora.
+                    </p>
+                    <div class="mt-8 space-y-3 text-sm text-charcoal/75">
+                        <div class="flex items-center gap-3">
+                            <span class="w-1.5 h-1.5 rounded-full bg-bronze"></span>
+                            <span>Radno vrijeme: Pon–Pet 08:00–17:00, Sub 08:00–14:00</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="w-1.5 h-1.5 rounded-full bg-bronze"></span>
+                            <span>Besplatno savjetovanje i izračun kvadrature</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7">
+                    <form id="appointmentForm" class="space-y-5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label class="block text-xs uppercase tracking-[0.14em] text-charcoal/65 mb-2">Ime i prezime *</label>
+                                <input type="text" required placeholder="npr. Marko Horvat"
+                                    class="w-full px-4 py-3 rounded-xl bg-linen border border-borderwarm text-sm focus:outline-none focus:border-bronze transition-colors">
+                            </div>
+                            <div>
+                                <label class="block text-xs uppercase tracking-[0.14em] text-charcoal/65 mb-2">Telefon ili e-mail *</label>
+                                <input type="text" required placeholder="npr. 063 123 456"
+                                    class="w-full px-4 py-3 rounded-xl bg-linen border border-borderwarm text-sm focus:outline-none focus:border-bronze transition-colors">
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label class="block text-xs uppercase tracking-[0.14em] text-charcoal/65 mb-2">Željeni datum *</label>
+                                <input type="date" required
+                                    class="w-full px-4 py-3 rounded-xl bg-linen border border-borderwarm text-sm focus:outline-none focus:border-bronze transition-colors">
+                            </div>
+                            <div>
+                                <label class="block text-xs uppercase tracking-[0.14em] text-charcoal/65 mb-2">Vrsta usluge *</label>
+                                <select required
+                                    class="w-full px-4 py-3 rounded-xl bg-linen border border-borderwarm text-sm focus:outline-none focus:border-bronze transition-colors">
+                                    <option value="3D vizualizacija kupaonice">3D vizualizacija kupaonice</option>
+                                    <option value="Obilazak salona uz savjetnika">Obilazak salona uz savjetnika</option>
+                                    <option value="Sastanak za arhitekte / investitore">Sastanak za arhitekte / investitore</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button type="submit"
+                            class="w-full sm:w-auto px-10 py-4 rounded-full bg-charcoal text-white text-xs uppercase tracking-[0.16em] font-medium hover:bg-bronze transition-colors">
+                            Potvrdi rezervaciju termina
+                        </button>
+                    </form>
+
+                    <!-- Potvrda rezervacije -->
+                    <div id="appointmentSuccess" class="hidden mt-6 p-6 rounded-2xl bg-linen border border-bronze/40">
+                        <p class="font-serif text-2xl text-charcoal">Vaš termin je zaprimljen</p>
+                        <p class="text-sm text-charcoal/70 mt-1">
+                            Hvala vam! Naš tim iz salona CERAMIX kontaktirat će vas uskoro radi potvrde točnog sata.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. PODNOŽJE (FOOTER) -->
+    <footer class="border-t border-borderwarm bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+                <div>
+                    <p class="font-serif text-2xl tracking-[0.14em] text-charcoal">CERAMIX</p>
+                    <p class="text-xs text-charcoal/60 mt-1">Salon keramike — Marić Projekti · maricprojekti.ba</p>
+                </div>
+                <div class="flex flex-wrap gap-6 text-xs uppercase tracking-[0.14em] text-charcoal/65">
+                    <a href="#kolekcije" class="hover:text-bronze transition-colors">Kolekcije</a>
+                    <a href="#brendovi" class="hover:text-bronze transition-colors">Brendovi</a>
+                    <a href="#arhitekti" class="hover:text-bronze transition-colors">Za arhitekte</a>
+                    <a href="#termin" class="hover:text-bronze transition-colors">Termin</a>
+                </div>
+            </div>
+            <div class="mt-8 pt-6 border-t border-borderwarm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-charcoal/50">
+                <p>© 2026 CERAMIX — Marić Projekti. Sva prava pridržana.</p>
+                <p>Napomena: Ovo je interaktivni demo prikaz digitalnog showrooma i hibridnog webshopa.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 5. MODAL S DETALJIMA PROIZVODA I KALKULATOROM KVADRATURE -->
+    <div id="productModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-charcoal/60 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-4xl w-full max-h-[92vh] overflow-y-auto border border-borderwarm shadow-2xl relative">
+            <button id="closeModalBtn" type="button"
+                class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-white/90 border border-borderwarm flex items-center justify-center text-charcoal hover:border-bronze hover:text-bronze transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+            <div id="modalContent">
+                <!-- Popunjava se putem JavaScripta -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 6. BOČNI PANEL (DRAWER) ZA UPIT / KOŠARICU -->
+    <div id="drawerOverlay" class="fixed inset-0 z-50 hidden bg-charcoal/50 backdrop-blur-sm">
+        <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-white border-l border-borderwarm shadow-2xl flex flex-col">
+            <!-- Zaglavlje -->
+            <div class="p-6 border-b border-borderwarm flex items-center justify-between">
+                <div>
+                    <h3 class="font-serif text-2xl text-charcoal">Upit za ponudu / Košarica</h3>
+                    <p class="text-xs text-charcoal/55 mt-0.5">Pregled odabranih artikala</p>
+                </div>
+                <button id="closeDrawerBtn" type="button"
+                    class="w-9 h-9 rounded-full border border-borderwarm flex items-center justify-center text-charcoal hover:border-bronze hover:text-bronze transition-colors">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Lista stavki -->
+            <div id="drawerItems" class="flex-1 overflow-y-auto p-6 space-y-4">
+                <!-- Popunjava se putem JavaScripta -->
+            </div>
+
+            <!-- Obrazac za slanje upita -->
+            <div class="p-6 border-t border-borderwarm bg-linen">
+                <form id="inquiryForm" class="space-y-3">
+                    <input type="text" required placeholder="Vaše ime i prezime *"
+                        class="w-full px-4 py-2.5 rounded-xl bg-white border border-borderwarm text-sm focus:outline-none focus:border-bronze">
+                    <input type="tel" required placeholder="Broj telefona (npr. 063 123 456) *"
+                        class="w-full px-4 py-2.5 rounded-xl bg-white border border-borderwarm text-sm focus:outline-none focus:border-bronze">
+                    <textarea rows="2" placeholder="Napomena ili poruka (opcionalno)"
+                        class="w-full px-4 py-2.5 rounded-xl bg-white border border-borderwarm text-sm focus:outline-none focus:border-bronze resize-none"></textarea>
+                    <button type="submit"
+                        class="w-full py-3.5 rounded-full bg-charcoal text-white text-xs uppercase tracking-[0.16em] font-medium hover:bg-bronze transition-colors">
+                        Pošalji upit / Narudžbu
+                    </button>
+                </form>
+                <div id="inquirySuccess" class="hidden text-center py-4">
+                    <p class="font-serif text-xl text-charcoal">Upit uspješno poslan!</p>
+                    <p class="text-xs text-charcoal/70 mt-1">Prodajni tim CERAMIX kontaktirat će vas u najkraćem roku.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST OBAVIJEST -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] hidden px-6 py-3 rounded-full bg-charcoal text-white text-xs sm:text-sm tracking-wide shadow-xl"></div>
+
+    <script>
+        // Podaci kataloga (8 realističnih artikala)
+        const PRODUCTS = [
+            {
+                id: 'italgraniti-calacatta',
+                name: 'Calacatta Gold',
+                brand: 'Italgraniti',
+                category: 'Keramika',
+                mode: 'showroom', // 'showroom' | 'shop'
+                badge: 'Showroom / Na upit',
+                dimension: '120 × 278 cm',
+                effect: 'Mramor (bijela / zlatna žila)',
+                usage: 'Kupaonica, dnevni boravak, zid',
+                thickness: '6 mm',
+                sqmPerBox: 3.34,
+                texClass: 'tex-calacatta',
+                description: 'Vrhunska talijanska porculanska ploča velikog formata s realističnom teksturom bijelog mramora i suptilnim zlatnim žilama. Minimalan broj fuga za dojam kontinuiranog prostora.'
+            },
+            {
+                id: 'imola-beton',
+                name: 'Beton Grey',
+                brand: 'Imola',
+                category: 'Keramika',
+                mode: 'showroom',
+                badge: 'Showroom / Na upit',
+                dimension: '60 × 120 cm',
+                effect: 'Beton (mat, protuklizna R10)',
+                usage: 'Pod i zid, unutarnji i natkriveni prostori',
+                thickness: '10 mm',
+                sqmPerBox: 1.44,
+                texClass: 'tex-beton',
+                description: 'Suvremena reinterpretacija industrijskog betona u neutralnoj sivoj nijansi. Idealna baza za minimalističke interijere u kombinaciji s drvom ili crnim detaljima.'
+            },
+            {
+                id: 'vives-terracotta',
+                name: 'Terracotta Artisanal',
+                brand: 'Vives',
+                category: 'Outlet',
+                mode: 'showroom',
+                badge: 'Showroom / Na upit',
+                dimension: '20 × 20 cm',
+                effect: 'Terakota (topli mat)',
+                usage: 'Kuhinja, hodnik, kupaonica',
+                thickness: '8.5 mm',
+                sqmPerBox: 1.00,
+                texClass: 'tex-terracotta',
+                description: 'Mediteranski šarm u kompaktnom formatu. Ograničena Outlet količina dostupna odmah u salonu CERAMIX.'
+            },
+            {
+                id: 'ragno-woodtale',
+                name: 'Woodtale Oak',
+                brand: 'Ragno',
+                category: 'Keramika',
+                mode: 'showroom',
+                badge: 'Showroom / Na upit',
+                dimension: '20 × 120 cm',
+                effect: 'Prirodni hrast (drvo)',
+                usage: 'Podno grijanje, dnevni boravak, terasa',
+                thickness: '10 mm',
+                sqmPerBox: 0.96,
+                texClass: 'tex-oak',
+                description: 'Toplina prirodnog hrasta uz otpornost i dugotrajnost vrhunskog porculana. Izvrstan izbor za podno grijanje u svim prostorijama.'
+            },
+            {
+                id: 'keope-pietra',
+                name: 'Pietra di Vals',
+                brand: 'Keope',
+                category: 'Keramika',
+                mode: 'showroom',
+                badge: 'Showroom / Na upit',
+                dimension: '60 × 60 cm',
+                effect: 'Alpski kamen (antracit)',
+                usage: 'Unutarnji i vanjski prostori, terase',
+                thickness: '9.5 mm',
+                sqmPerBox: 1.08,
+                texClass: 'tex-pietra',
+                description: 'Inspirirana rijetkim švicarskim kamenom, ova serija donosi dubinu, otpornost na smrzavanje i bezvremensku eleganciju.'
+            },
+            {
+                id: 'kolpa-quat',
+                name: 'Tuš kabina Quat',
+                brand: 'Kolpa San',
+                category: 'Kupaonski namještaj',
+                mode: 'showroom',
+                badge: 'Showroom / Na upit',
+                dimension: '90 × 90 × 200 cm',
+                effect: 'Prozirno kaljeno staklo 8 mm',
+                usage: 'Kupaonice i wellness prostori',
+                thickness: '8 mm staklo',
+                sqmPerBox: null,
+                texClass: 'tex-kolpa',
+                description: 'Minimalistička tuš kabina bez suvišnih profila s Clean Coat zaštitnim slojem protiv kamenca.'
+            },
+            {
+                id: 'grohe-essence',
+                name: 'Essence slavina za umivaonik',
+                brand: 'Grohe',
+                category: 'Slavine',
+                mode: 'shop',
+                priceKM: 489,
+                badge: 'Brza online kupnja',
+                dimension: 'Veličina M (izljev 193 mm)',
+                effect: 'PVD Brushed Warm Sunset / Graphite',
+                usage: 'Umivaonici',
+                thickness: 'SilkMove keramički uložak',
+                sqmPerBox: null,
+                texClass: 'tex-grohe',
+                description: 'Ikonična cilindrična linija s iznimno izdržljivom završnom obradom i uštedom vode do 50% (EcoJoy).'
+            },
+            {
+                id: 'unitas-infinity',
+                name: 'Infinity tuš set',
+                brand: 'Unitas',
+                category: 'Sanitarije',
+                mode: 'shop',
+                priceKM: 625,
+                badge: 'Brza online kupnja',
+                dimension: 'Kišni tuš Ø 250 mm',
+                effect: 'Brušeni čelik / krom',
+                usage: 'Tuš zone i kade',
+                thickness: 'Termostatska miješalica',
+                sqmPerBox: null,
+                texClass: 'tex-unitas',
+                description: 'Kompletan tuš sustav s preciznom regulacijom temperature i lako održivim silikonskim mlaznicama.'
+            }
+        ];
+
+        // Stanje aplikacije
+        let activeCategory = 'Sve';
+        let activeBrand = 'Svi';
+        let cart = [];
+
+        // Elementi
+        const catalogGrid = document.getElementById('catalogGrid');
+        const emptyState = document.getElementById('emptyState');
+        const brandFilter = document.getElementById('brandFilter');
+        const productModal = document.getElementById('productModal');
+        const modalContent = document.getElementById('modalContent');
+        const drawerOverlay = document.getElementById('drawerOverlay');
+        const drawerItems = document.getElementById('drawerItems');
+        const cartCountBadge = document.getElementById('cartCountBadge');
+        const toast = document.getElementById('toast');
+
+        // Prikaz toast obavijesti
+        function showToast(msg) {
+            toast.textContent = msg;
+            toast.classList.remove('hidden');
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3000);
+        }
+
+        // Simulacija preuzimanja kataloga
+        function downloadCatalog(fileName) {
+            showToast(`Preuzimanje započeto: ${fileName}`);
+        }
+
+        // Renderiranje kataloga
+        function renderCatalog() {
+            const filtered = PRODUCTS.filter(p => {
+                const matchCat = activeCategory === 'Sve' || p.category === activeCategory;
+                const matchBrand = activeBrand === 'Svi' || p.brand === activeBrand;
+                return matchCat && matchBrand;
+            });
+
+            if (filtered.length === 0) {
+                catalogGrid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+            emptyState.classList.add('hidden');
+
+            catalogGrid.innerHTML = filtered.map(p => {
+                const isShop = p.mode === 'shop';
+                return `
+                    <article onclick="openProductModal('${p.id}')"
+                        class="group cursor-pointer bg-white rounded-2xl border border-borderwarm overflow-hidden hover:border-bronze/70 hover:shadow-xl hover:shadow-charcoal/5 transition-all flex flex-col">
+                        <div class="aspect-[4/3] ${p.texClass} relative p-4 flex flex-col justify-between overflow-hidden">
+                            <span class="self-start px-3 py-1 rounded-full text-[10px] font-medium uppercase tracking-[0.14em] backdrop-blur-md ${isShop ? 'bg-charcoal/85 text-white' : 'bg-white/90 text-charcoal border border-borderwarm'}">
+                                ${p.badge}
+                            </span>
+                            <span class="self-end opacity-0 group-hover:opacity-100 transition-opacity px-3 py-1.5 rounded-full bg-white text-charcoal text-[11px] font-medium shadow-sm">
+                                Detalji →
+                            </span>
+                        </div>
+                        <div class="p-5 flex-1 flex flex-col justify-between">
+                            <div>
+                                <p class="text-[10px] uppercase tracking-[0.2em] text-bronze">${p.brand} · ${p.category}</p>
+                                <h3 class="font-serif text-xl sm:text-2xl text-charcoal mt-1 group-hover:text-bronze transition-colors">${p.name}</h3>
+                                <p class="text-xs text-charcoal/55 mt-1">${p.dimension}</p>
+                            </div>
+                            <div class="mt-4 pt-3 border-t border-borderwarm/70 flex items-center justify-between">
+                                ${isShop
+                                    ? `<span class="text-sm font-semibold text-charcoal">${p.priceKM} KM</span><span class="text-[11px] text-bronze font-medium">Dodaj u košaricu</span>`
+                                    : `<span class="text-xs text-charcoal/60">${p.sqmPerBox ? 'Kalkulator m²' : 'Po narudžbi'}</span><span class="text-[11px] text-bronze font-medium">Zatraži ponudu</span>`
+                                }
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        // Otvaranje modala proizvoda
+        function openProductModal(id) {
+            const p = PRODUCTS.find(item => item.id === id);
+            if (!p) return;
+
+            const isCeramic = p.sqmPerBox !== null;
+            const isShop = p.mode === 'shop';
+
+            modalContent.innerHTML = `
+                <div class="grid grid-cols-1 md:grid-cols-2">
+                    <!-- Lijeva strana: vizual -->
+                    <div class="aspect-square md:aspect-auto md:min-h-[460px] ${p.texClass} p-6 flex flex-col justify-between rounded-t-3xl md:rounded-l-3xl md:rounded-tr-none">
+                        <span class="self-start px-3.5 py-1.5 rounded-full text-[10px] font-medium uppercase tracking-[0.16em] ${isShop ? 'bg-charcoal text-white' : 'bg-white/95 text-charcoal border border-borderwarm'}">
+                            ${p.badge}
+                        </span>
+                        <div class="bg-white/90 backdrop-blur-md rounded-xl p-3.5 border border-white/60 self-start">
+                            <p class="text-[10px] uppercase tracking-[0.18em] text-charcoal/60">${p.brand}</p>
+                            <p class="font-serif text-lg text-charcoal">${p.dimension}</p>
+                        </div>
+                    </div>
+
+                    <!-- Desna strana: detalji i akcije -->
+                    <div class="p-6 sm:p-8 flex flex-col justify-between space-y-6">
+                        <div>
+                            <p class="text-[11px] uppercase tracking-[0.2em] text-bronze">${p.brand} · ${p.category}</p>
+                            <h3 class="font-serif text-3xl text-charcoal mt-1">${p.name}</h3>
+                            <p class="text-sm text-charcoal/70 font-light mt-3 leading-relaxed">${p.description}</p>
+
+                            <!-- Specifikacije -->
+                            <div class="mt-5 grid grid-cols-2 gap-3 text-xs border-t border-b border-borderwarm py-4">
+                                <div><span class="text-charcoal/50 block">Dimenzija</span><span class="font-medium text-charcoal">${p.dimension}</span></div>
+                                <div><span class="text-charcoal/50 block">Efekt / Završna obrada</span><span class="font-medium text-charcoal">${p.effect}</span></div>
+                                <div><span class="text-charcoal/50 block">Namjena</span><span class="font-medium text-charcoal">${p.usage}</span></div>
+                                <div><span class="text-charcoal/50 block">Debljina / Detalj</span><span class="font-medium text-charcoal">${p.thickness}</span></div>
+                                ${isCeramic ? `<div class="col-span-2 pt-1"><span class="text-charcoal/50">Pakiranje:</span> <span class="font-medium text-charcoal">${p.sqmPerBox} m² po paketu (kutiji)</span></div>` : ''}
+                            </div>
+
+                            ${isCeramic ? `
+                                <!-- KALKULATOR KVADRATURE -->
+                                <div class="mt-5 p-4 rounded-2xl bg-linen border border-borderwarm">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <label for="calcInput" class="text-[11px] uppercase tracking-[0.16em] font-medium text-charcoal">
+                                            Kalkulator kvadrature (+10% otpad)
+                                        </label>
+                                    </div>
+                                    <div class="flex items-center gap-3">
+                                        <input id="calcInput" type="number" min="1" step="0.5" value="20"
+                                            oninput="updateCalc('${p.id}')"
+                                            class="w-28 px-3.5 py-2.5 rounded-xl bg-white border border-borderwarm text-sm font-medium focus:outline-none focus:border-bronze">
+                                        <span class="text-sm text-charcoal/70">m² čiste površine</span>
+                                    </div>
+                                    <div id="calcOutput" class="mt-3 pt-3 border-t border-borderwarm text-xs text-charcoal/80 space-y-1"></div>
+                                </div>
+                            ` : isShop ? `
+                                <div class="mt-5 p-4 rounded-2xl bg-linen border border-borderwarm flex items-center justify-between">
+                                    <span class="text-xs uppercase tracking-[0.14em] text-charcoal/60">Cijena s PDV-om</span>
+                                    <span class="font-serif text-3xl font-semibold text-charcoal">${p.priceKM} KM</span>
+                                </div>
+                            ` : ''}
+                        </div>
+
+                        <!-- Gumbi za akciju -->
+                        <div class="space-y-2.5">
+                            <button type="button" onclick="addToCart('${p.id}')"
+                                class="w-full py-3.5 rounded-full bg-charcoal text-white text-xs uppercase tracking-[0.16em] font-medium hover:bg-bronze transition-colors">
+                                ${isShop ? 'Dodaj u košaricu' : 'Dodaj u upit za ponudu'}
+                            </button>
+                            <a id="waLinkBtn" href="#" target="_blank" rel="noopener noreferrer"
+                                class="w-full py-3 rounded-full border border-borderwarm bg-white text-charcoal text-xs uppercase tracking-[0.16em] font-medium hover:border-bronze hover:text-bronze transition-colors inline-flex items-center justify-center gap-2">
+                                Upit na WhatsApp
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            if (isCeramic) {
+                updateCalc(p.id);
+            } else {
+                const waText = encodeURIComponent(`Poštovani CERAMIX, zanima me artikl: ${p.brand} ${p.name} (${p.dimension}).`);
+                document.getElementById('waLinkBtn').href = `https://wa.me/38763000000?text=${waText}`;
+            }
+
+            productModal.classList.remove('hidden');
+            productModal.classList.add('flex');
+        }
+
+        // Kalkulator kvadrature
+        function updateCalc(id) {
+            const p = PRODUCTS.find(item => item.id === id);
+            const input = document.getElementById('calcInput');
+            const out = document.getElementById('calcOutput');
+            if (!p || !input || !out) return;
+
+            const area = Math.max(0.1, parseFloat(input.value) || 0);
+            const withWaste = area * 1.10;
+            const boxes = Math.ceil(withWaste / p.sqmPerBox);
+            const totalSqm = (boxes * p.sqmPerBox).toFixed(2);
+
+            window.__lastCalc = { area, withWaste: withWaste.toFixed(2), boxes, totalSqm };
+
+            out.innerHTML = `
+                <div class="flex justify-between"><span>S +10% za rezanje:</span><strong>${withWaste.toFixed(2)} m²</strong></div>
+                <div class="flex justify-between text-bronze"><span>Potrebno paketa (kutija):</span><strong>${boxes} kom (${totalSqm} m²)</strong></div>
+            `;
+
+            const waText = encodeURIComponent(
+                `Poštovani CERAMIX, tražim ponudu za: ${p.brand} ${p.name} (${p.dimension}). Površina: ${area} m² (+10% otpad = ${withWaste.toFixed(2)} m²), potrebno ${boxes} paketa (${totalSqm} m²).`
+            );
+            const waBtn = document.getElementById('waLinkBtn');
+            if (waBtn) waBtn.href = `https://wa.me/38763000000?text=${waText}`;
+        }
+
+        // Dodavanje u bočni drawer
+        function addToCart(id) {
+            const p = PRODUCTS.find(item => item.id === id);
+            if (!p) return;
+
+            const note = p.sqmPerBox && window.__lastCalc
+                ? `${window.__lastCalc.boxes} paketa (${window.__lastCalc.totalSqm} m²)`
+                : (p.priceKM ? `${p.priceKM} KM` : 'Na upit');
+
+            cart.push({
+                uid: Date.now() + Math.random(),
+                name: p.name,
+                brand: p.brand,
+                mode: p.mode,
+                note: note
+            });
+
+            updateCartUI();
+            closeModal();
+            openDrawer();
+            showToast(`Dodano: ${p.brand} ${p.name}`);
+        }
+
+        function removeFromCart(uid) {
+            cart = cart.filter(i => i.uid !== uid);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            cartCountBadge.textContent = cart.length;
+            if (cart.length === 0) {
+                drawerItems.innerHTML = `
+                    <div class="text-center py-12 text-charcoal/50 text-sm">
+                        Vaš popis je trenutno prazan.<br>Odaberite artikle iz kataloga.
+                    </div>
+                `;
+                return;
+            }
+            drawerItems.innerHTML = cart.map(item => `
+                <div class="p-4 rounded-2xl bg-linen border border-borderwarm flex items-start justify-between gap-3">
+                    <div>
+                        <p class="text-[10px] uppercase tracking-[0.18em] text-bronze">${item.brand}</p>
+                        <p class="font-serif text-lg text-charcoal leading-tight">${item.name}</p>
+                        <p class="text-xs text-charcoal/65 mt-1">${item.note}</p>
+                    </div>
+                    <button type="button" onclick="removeFromCart(${item.uid})"
+                        class="text-xs text-charcoal/45 hover:text-red-700 transition-colors p-1">
+                        Ukloni
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function closeModal() {
+            productModal.classList.add('hidden');
+            productModal.classList.remove('flex');
+        }
+        function openDrawer() {
+            drawerOverlay.classList.remove('hidden');
+        }
+        function closeDrawer() {
+            drawerOverlay.classList.add('hidden');
+        }
+
+        // Event listeneri
+        document.querySelectorAll('.cat-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                activeCategory = btn.dataset.cat;
+                document.querySelectorAll('.cat-btn').forEach(b => {
+                    b.className = 'cat-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition-all bg-white border border-borderwarm text-charcoal/75 hover:border-bronze';
+                });
+                btn.className = 'cat-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition-all bg-charcoal text-white';
+                renderCatalog();
+            });
+        });
+
+        brandFilter.addEventListener('change', (e) => {
+            activeBrand = e.target.value;
+            renderCatalog();
+        });
+
+        document.getElementById('resetFiltersBtn').addEventListener('click', () => {
+            activeCategory = 'Sve';
+            activeBrand = 'Svi';
+            brandFilter.value = 'Svi';
+            document.querySelector('.cat-btn[data-cat="Sve"]').click();
+        });
+
+        document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+        productModal.addEventListener('click', (e) => {
+            if (e.target === productModal) closeModal();
+        });
+
+        document.getElementById('openDrawerBtn').addEventListener('click', openDrawer);
+        document.getElementById('closeDrawerBtn').addEventListener('click', closeDrawer);
+        drawerOverlay.addEventListener('click', (e) => {
+            if (e.target === drawerOverlay) closeDrawer();
+        });
+
+        // Forme
+        document.getElementById('inquiryForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            e.target.classList.add('hidden');
+            document.getElementById('inquirySuccess').classList.remove('hidden');
+            cart = [];
+            updateCartUI();
+        });
+
+        document.getElementById('appointmentForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            e.target.classList.add('hidden');
+            document.getElementById('appointmentSuccess').classList.remove('hidden');
+        });
+
+        // Inicijalno renderiranje
+        renderCatalog();
+        updateCartUI();
+    </script>
+</body>
+</html>
